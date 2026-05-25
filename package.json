@@ -1,0 +1,63 @@
+{
+  "name": "commerce-integration-starter-kit",
+  "version": "1.0.2",
+  "license": "Apache-2.0",
+  "description": "To reduce the cost of integrating with Enterprise Resource Planning (ERP) solutions and to improve the reliability of real-time connections, Adobe is introducing an integration starter kit for back-office integrations using Adobe Developer App Builder. The kit includes reference integrations for commonly used commerce data like orders, products, and customers. It also includes onboarding scripts and a standardized architecture for developers to build on following best practices.",
+  "keywords": [
+    "testing",
+    "aio",
+    "adobe-io"
+  ],
+  "author": "Adobe Inc.",
+  "private": true,
+  "dependencies": {
+    "@adobe/aio-commerce-lib-auth": "^1.0.0",
+    "@adobe/aio-commerce-lib-core": "^1.0.0",
+    "@adobe/aio-lib-ims": "^8.0.0",
+    "@adobe/aio-lib-state": "^5.1.0",
+    "@adobe/aio-lib-telemetry": "^1.0.0",
+    "@adobe/aio-sdk": "^6.0.0",
+    "ajv": "^8.16.0",
+    "ansis": "^4.1.0",
+    "cloudevents": "^10.0.0",
+    "dotenv": "^17.0.0",
+    "graphql-request": "^7.1.2",
+    "openwhisk": "^3.21.8",
+    "valibot": "^1.1.0"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.4.15",
+    "husky": "9.1.7",
+    "jest": "30.4.2",
+    "lint-staged": "16.4.0",
+    "prettier": "3.8.3",
+    "ultracite": "7.7.0"
+  },
+  "scripts": {
+    "prepare": "husky",
+    "postinstall": "npm run build --if-present",
+    "test": "jest --passWithNoTests -c ./test/jest.config.js ./test",
+    "onboard": "node --no-warnings -e 'require(\"./scripts/onboarding/index.js\").main()'",
+    "onboard:debug": "node --inspect-brk --no-warnings -e 'require(\"./scripts/onboarding/index.js\").main()'",
+    "commerce-event-subscribe": "node --no-warnings -e 'require(\"./scripts/commerce-event-subscribe/index.js\").main()'",
+    "code:report": "biome ci --formatter-enabled=true --linter-enabled=true --assist-enabled=true --no-errors-on-unmatched",
+    "code:format:fix": "biome format --write --no-errors-on-unmatched",
+    "code:lint:fix": "biome check --write --no-errors-on-unmatched --files-ignore-unknown=true",
+    "docs:format:fix": "prettier --write --no-error-on-unmatched-pattern '**/*.md' \"!**/{CODE_OF_CONDUCT.md,COPYRIGHT,LICENSE,SECURITY.md,CONTRIBUTING.md,COPILOT-INSTRUCTIONS.md}\""
+  },
+  "engines": {
+    "node": "^22.0.0"
+  },
+  "lint-staged": {
+    "*.{js,ts,cjs,mjs,d.cts,d.mts,jsx,tsx,json,jsonc}": [
+      "npm run code:lint:fix",
+      "npm run code:format:fix"
+    ],
+    "*.md": [
+      "npm run docs:format:fix"
+    ],
+    "*": [
+      "biome check --no-errors-on-unmatched --files-ignore-unknown=true"
+    ]
+  }
+}
